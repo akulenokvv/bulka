@@ -97,7 +97,7 @@ int main() {
     printf("Statistika po kurortam:\n");
     for (int i = 0; i < k; i++) {
         printf("Kurort №%d: Rasstoyanie = %.0f km\n", i + 1, distances[i]);
-        printf(" Solnechnie dni po gorodam: ");
+        printf(" Solnechnie dni po godam: ");
         for (int j = 0; j < n; j++) {
             printf("%d ", sunny_days[i][j]);
         }
