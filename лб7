@@ -1,0 +1,175 @@
+// Задание 7
+#include <stdio.h>
+#include <string.h>
+#include <locale.h>
+
+#define MAX_STUDENTS 100
+
+// Структура для хранения даты рождения
+struct Date {
+    int day;
+    int month;
+    int year;
+};
+
+// Структура для хранения информации о студенте
+struct Student {
+    char surname[50];
+    char name[50];
+    struct Date birthday;
+    int grades[3]; // физика, математика, информатика
+};
+
+// Функция для вывода заголовка таблицы
+void printHeader() {
+    printf("%-15s %-15s %-15s %-20s\n",
+        "Surname", "Name", "Birthday", "Ball(fis,math,inf)");
+}
+
+// Функция для вывода одной строки таблицы
+void printStudent(struct Student s) {
+    printf("%-15s %-15s %02d/%02d/%04d      %d %d %d\n",
+        s.surname, s.name,
+        s.birthday.day, s.birthday.month, s.birthday.year,
+        s.grades[0], s.grades[1], s.grades[2]);
+}
+
+int main() {
+    setlocale(LC_ALL, "Russian");
+
+    // Массив студентов 
+    struct Student students[MAX_STUDENTS] = {
+        {"Абрамов", "Дмитрий", {12, 3, 2007}, {5, 4, 5}},
+        {"Белов", "Сергей", {7, 11, 2006}, {3, 4, 4}},
+        {"Волкова", "Мария", {25, 6, 2008}, {5, 5, 5}},
+        {"Гусев", "Андрей", {14, 1, 2009}, {4, 3, 3}},
+        {"Дроздов", "Никита", {3, 9, 2007}, {3, 5, 4}},
+        {"Егоров", "Павел", {18, 4, 2006}, {4, 4, 5}},
+        {"Жуков", "Артем", {29, 12, 2008}, {2, 3, 3}},
+        {"Зайцева", "Ольга", {8, 8, 2009}, {5, 5, 4}},
+        {"Ильин", "Виктор", {11, 2, 2007}, {4, 5, 5}},
+        {"Кузнецов", "Михаил", {21, 7, 2006}, {3, 3, 4}},
+        {"Алексеев", "Алексей", {14, 7, 2008}, {5, 4, 5}},
+        {"Андреева", "Анна", {30, 9, 2009}, {4, 4, 4}},
+        {"Антонов", "Игорь", {5, 5, 2006}, {3, 5, 4}}
+    };
+    int n = 13; // Количество студентов в списке
+
+    // Вывод
+    printf("\n");
+    printHeader();
+    for (int i = 0; i < n; i++) {
+        printStudent(students[i]);
+    }
+
+    // Фильтрации фамилии, начинающиеся с буквы "А"
+    printf("\nResult:\n");
+
+    int found = 0;
+    // Проверяем, есть ли вообще такие студенты
+    for (int i = 0; i < n; i++) {
+        if (students[i].surname[0] == 'А' || students[i].surname[0] == 'а') {
+            found = 1;
+            break;
+        }
+    }
+
+    if (found) {
+        printHeader();
+        for (int i = 0; i < n; i++) {
+            if (students[i].surname[0] == 'А' || students[i].surname[0] == 'а') {
+                printStudent(students[i]);
+            }
+        }
+    }
+    else {
+        printf("No students with surname starting with 'А' found.\n");
+    }
+
+    return 0;
+}
+
+// Задание 19
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h> 
+#include <locale.h>
+
+#define MAX_STUDENTS 100
+
+// Структура для хранения даты рождения
+struct Date {
+    int day;
+    int month;
+    int year;
+};
+
+// Структура для хранения информации о студенте
+struct Student {
+    char surname[50];
+    char name[50];
+    struct Date birthday;
+    int grades[3]; // физика, математика, информатика
+};
+
+// Функция для вывода заголовка таблицы
+void printHeader() {
+    printf("%-15s %-15s %-15s %-20s\n",
+        "Surname", "Name", "Birthday", "Ball(fis,math,inf)");
+}
+
+// Функция для вывода одной строки таблицы
+void printStudent(struct Student s) {
+    printf("%-15s %-15s %02d/%02d/%04d      %d %d %d\n",
+        s.surname, s.name,
+        s.birthday.day, s.birthday.month, s.birthday.year,
+        s.grades[0], s.grades[1], s.grades[2]);
+}
+
+// Функция сравнения имён
+int compareByName(const void* a, const void* b) {
+    struct Student* studentA = (struct Student*)a;
+    struct Student* studentB = (struct Student*)b;
+    return strcmp(studentA->name, studentB->name);
+}
+
+int main() {
+    setlocale(LC_ALL, "Russian");
+
+    // Массив студентов 
+    struct Student students[MAX_STUDENTS] = {
+        {"Абрамов", "Дмитрий", {12, 3, 2007}, {5, 4, 5}},
+        {"Белов", "Сергей", {7, 11, 2006}, {3, 4, 4}},
+        {"Волкова", "Мария", {25, 6, 2008}, {5, 5, 5}},
+        {"Гусев", "Андрей", {14, 1, 2009}, {4, 3, 3}},
+        {"Дроздов", "Никита", {3, 9, 2007}, {3, 5, 4}},
+        {"Егоров", "Павел", {18, 4, 2006}, {4, 4, 5}},
+        {"Жуков", "Артем", {29, 12, 2008}, {2, 3, 3}},
+        {"Зайцева", "Ольга", {8, 8, 2009}, {5, 5, 4}},
+        {"Ильин", "Виктор", {11, 2, 2007}, {4, 5, 5}},
+        {"Кузнецов", "Михаил", {21, 7, 2006}, {3, 3, 4}},
+        {"Алексеев", "Алексей", {14, 7, 2008}, {5, 4, 5}},
+        {"Андреева", "Анна", {30, 9, 2009}, {4, 4, 4}},
+        {"Антонов", "Игорь", {5, 5, 2006}, {3, 5, 4}}
+    };
+    int n = 13; // Количество студентов в списке
+
+    // Вывод исходной таблицы
+    printf("\n");
+    printHeader();
+    for (int i = 0; i < n; i++) {
+        printStudent(students[i]);
+    }
+
+    // Сортировка массива по именам
+    qsort(students, n, sizeof(struct Student), compareByName);
+
+    // Вывод упорядоченного списка
+    printf("\nResult (sorted by Name):\n");
+    printHeader();
+    for (int i = 0; i < n; i++) {
+        printStudent(students[i]);
+    }
+
+    return 0;
+}
