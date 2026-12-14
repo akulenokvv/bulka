@@ -173,3 +173,152 @@ int main() {
 
     return 0;
 }
+
+
+
+#include <stdio.h>
+#include <string.h>
+#include <locale.h>
+
+// Константы
+const int MAX_STUDENTS = 100;
+const int MIN_EXAMS = 3;
+const int MAX_EXAMS = 5;
+const int N = 3;  // количество студентов по условию (N=3)
+
+// Структура для хранения даты рождения
+struct Date {
+    int day;
+    int month;
+    int year;
+};
+
+// Структура для хранения информации о студенте
+struct Student {
+    char surname[50];
+    char name[50];
+    struct Date birthday;
+    int grades[MAX_EXAMS]; // оценки (максимум MAX_EXAMS = 5)
+};
+
+// Функция для вывода заголовка таблицы
+void printHeader(int exams_count) {
+    printf("%-15s %-15s %-15s ", "Surname", "Name", "Birthday");
+    for (int i = 0; i < exams_count; i++) {
+        printf("Subj%-3d ", i + 1); // Subj1, Subj2, ...
+    }
+    printf("\n");
+}
+
+// Функция для вывода одной строки таблицы
+void printStudent(struct Student s, int exams_count) {
+    printf("%-15s %-15s %02d/%02d/%04d      ",
+        s.surname, s.name,
+        s.birthday.day, s.birthday.month, s.birthday.year);
+    for (int i = 0; i < exams_count; i++) {
+        printf("%-7d ", s.grades[i]);
+    }
+    printf("\n");
+}
+
+// Функция для ввода данных о студенте
+void inputStudent(struct Student *s, int exams_count) {
+    printf("Surname: ");
+    scanf("%49s", s->surname);
+    printf("Name: ");
+    scanf("%49s", s->name);
+    printf("Birthday (day month year): ");
+    scanf("%d %d %d", &s->birthday.day, &s->birthday.month, &s->birthday.year);
+
+    for (int i = 0; i < exams_count; i++) {
+        printf("Grade for subject %d: ", i + 1);
+        scanf("%d", &s->grades[i]);
+    }
+}
+
+int main() {
+    setlocale(LC_ALL, "Russian");
+
+    int exams_count; // количество экзаменов
+
+    // Ввод количества экзаменов (от 3 до 5)
+    printf("Enter number of exams (%d..%d): ", MIN_EXAMS, MAX_EXAMS);
+    scanf("%d", &exams_count);
+    if (exams_count < MIN_EXAMS || exams_count > MAX_EXAMS) {
+        printf("Invalid number of exams! Must be between %d and %d.\n",
+               MIN_EXAMS, MAX_EXAMS);
+        return 1;
+    }
+
+    // Массив студентов (размер N = 3 по условию)
+    struct Student students[N];
+
+    // Ввод данных о каждом студенте
+    for (int i = 0; i < N; i++) {
+        printf("\n--- Student %d ---\n", i + 1);
+        inputStudent(&students[i], exams_count);
+    }
+
+    // Вывод полного списка
+    printf("\n\nFull list:\n");
+    printHeader(exams_count);
+    for (int i = 0; i < N; i++) {
+        printStudent(students[i], exams_count);
+    }
+
+    // ========================================================
+    // ВАРИАНТ 7: Фамилии начинаются с буквы "А" и их оценки
+    // ========================================================
+    printf("\nResult (Variant 7 - surnames starting with 'A'):\n");
+
+    int found = 0;
+    for (int i = 0; i < N; i++) {
+        if (strncmp(students[i].surname, "А", 2) == 0 ||
+            strncmp(students[i].surname, "а", 2) == 0) {
+            found = 1;
+            break;
+        }
+    }
+
+    if (found) {
+        printHeader(exams_count);
+        for (int i = 0; i < N; i++) {
+            if (strncmp(students[i].surname, "А", 2) == 0 ||
+                strncmp(students[i].surname, "а", 2) == 0) {
+                printStudent(students[i], exams_count);
+            }
+        }
+    } else {
+        printf("No students with surname starting with 'А' found.\n");
+    }
+
+    // ========================================================
+    // ВАРИАНТ 19: Список студентов, упорядоченный по именам
+    // ========================================================
+    printf("\nResult (Variant 19 - sorted by name):\n");
+
+    // Копия массива для сортировки, чтобы не портить исходный порядок
+    struct Student sorted[N];
+    for (int i = 0; i < N; i++) {
+        sorted[i] = students[i];
+    }
+
+    // Сортировка пузырьком по полю name (по алфавиту)
+    for (int i = 0; i < N - 1; i++) {
+        for (int j = 0; j < N - 1 - i; j++) {
+            if (strcmp(sorted[j].name, sorted[j + 1].name) > 0) {
+                struct Student temp = sorted[j];
+                sorted[j] = sorted[j + 1];
+                sorted[j + 1] = temp;
+            }
+        }
+    }
+
+    // Вывод отсортированного списка
+    printHeader(exams_count);
+    for (int i = 0; i < N; i++) {
+        printStudent(sorted[i], exams_count);
+    }
+
+    return 0;
+}
