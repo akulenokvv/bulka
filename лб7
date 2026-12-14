@@ -322,3 +322,22 @@ int main() {
 
     return 0;
 }
+
+
+    int exams_count;
+
+    // Упрощенный цикл ввода
+    do {
+        printf("Enter number of exams (%d..%d): ", MIN_EXAMS, MAX_EXAMS);
+        
+        // Если ввели не число (scanf вернул 0), очищаем буфер
+        if (scanf("%d", &exams_count) != 1) {
+            printf("Error: Please enter a number!\n");
+            while (getchar() != '\n'); // очистка буфера от букв
+            exams_count = 0;           // сбрасываем, чтобы точно попасть в условие while
+        } 
+        else if (exams_count < MIN_EXAMS || exams_count > MAX_EXAMS) {
+            printf("Error: Number must be between %d and %d. Try again.\n", MIN_EXAMS, MAX_EXAMS);
+        }
+        
+    } while (exams_count < MIN_EXAMS || exams_count > MAX_EXAMS);
