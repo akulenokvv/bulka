@@ -50,193 +50,6 @@ bool isValidDate(int day, int month, int year) {
 void printHeader(int exams_count) {
     printf("%-15s %-15s %-15s ", "Surname", "Name", "Birthday");
     for (int i = 0; i < exams_count; i++) {
-        printf("Subj%-3d ", i + 1); 
-    }
-    printf("\n");
-}
-
-// Функция для вывода одной строки таблицы
-void printStudent(Student s, int exams_count) {
-    printf("%-15s %-15s %02d/%02d/%04d      ",
-        s.surname, s.name,
-        s.birthday.day, s.birthday.month, s.birthday.year);
-    for (int i = 0; i < exams_count; i++) {
-        printf("%-7d ", s.grades[i]);
-    }
-    printf("\n");
-}
-
-// Функция для ввода данных о студенте
-void inputStudent(Student* s, int exams_count) {
-    printf("Surname: ");
-    scanf_s("%49s", s->surname, (unsigned)sizeof(s->surname));
-    printf("Name: ");
-    scanf_s("%49s", s->name, (unsigned)sizeof(s->name));
-
-    // Ввод даты
-    while (1) {
-        printf("Birthday (day month year): ");
-        if (scanf_s("%d %d %d", &s->birthday.day, &s->birthday.month, &s->birthday.year) != 3) {
-            printf("Invalid input. Try again.\n");
-            continue;
-        }
-        if (!isValidDate(s->birthday.day, s->birthday.month, s->birthday.year)) {
-            printf("Invalid date (range 01.01.1970 - 31.12.2010). Try again.\n");
-            continue;
-        }
-        break;
-    }
-
-    // Генерация оценок от 3 до 5
-    for (int i = 0; i < exams_count; i++) {
-        s->grades[i] = 3 + rand() % 3;
-    }
-    printf("Generated grades: ");
-    for (int i = 0; i < exams_count; i++) {
-        printf("%d ", s->grades[i]);
-    }
-    printf("\n");
-}
-
-int main() {
-    SetConsoleCP(1251);
-    SetConsoleOutputCP(1251);
-    setlocale(LC_ALL, "Russian");
-    srand((unsigned)time(NULL));
-
-    int exams_count;
-
-    // Ввод количества экзаменов
-    do {
-        printf("Enter number of exams (%d..%d): ", MIN_EXAMS, MAX_EXAMS);
-        scanf_s("%d", &exams_count);
-        if (exams_count < MIN_EXAMS || exams_count > MAX_EXAMS) {
-            printf("Error: Number must be between %d and %d. Try again.\n",
-                MIN_EXAMS, MAX_EXAMS);
-        }
-    } while (exams_count < MIN_EXAMS || exams_count > MAX_EXAMS);
-
-    // Массив студентов
-    struct Student students[N] = { 0 };
-
-    // Ввод данных о каждом студенте
-    for (int i = 0; i < N; i++) {
-        printf("\nStudent %d\n", i + 1);
-        inputStudent(&students[i], exams_count);
-    }
-
-    // Вывод полного списка
-    printf("\n\nFull list:\n");
-    printHeader(exams_count);
-    for (int i = 0; i < N; i++) {
-        printStudent(students[i], exams_count);
-    }
-
-    // Задание 7: Фамилии начинаются с буквы "А" и их оценки
-    printf("\nResult 7:\n");
-
-    int found = 0;
-    for (int i = 0; i < N; i++) {
-        if (strncmp(students[i].surname, "А", 1) == 0 || strncmp(students[i].surname, "а", 1) == 0) {
-            found = 1;
-            break;
-        }
-    }
-
-    if (found) {
-        printHeader(exams_count);
-        for (int i = 0; i < N; i++) {
-            if (students[i].surname[0] == 'А' || students[i].surname[0] == 'а') {
-                printStudent(students[i], exams_count);
-            }
-        }
-    }
-    else {
-        printf("No students with surname starting with 'А' found.\n");
-    }
-
-    // Задание 19: Список студентов, упорядоченный по именам
-    printf("\nResult (sorted by name):\n");
-
-    // Массив для сортировки
-    struct Student sorted[N];
-    for (int i = 0; i < N; i++) {
-        sorted[i] = students[i];
-    }
-
-    // Сортировка
-    for (int i = 0; i < N - 1; i++) {
-        for (int j = 0; j < N - 1 - i; j++) {
-            if (strcmp(sorted[j].name, sorted[j + 1].name) > 0) {
-                struct Student temp = sorted[j];
-                sorted[j] = sorted[j + 1];
-                sorted[j + 1] = temp;
-            }
-        }
-    }
-
-    // Вывод отсортированного списка
-    printHeader(exams_count);
-    for (int i = 0; i < N; i++) {
-        printStudent(sorted[i], exams_count);
-    }
-
-    return 0;
-}
-
-
-#include <stdio.h>
-#include <string.h>
-#include <stdlib.h>
-#include <time.h>
-#include <locale.h>
-#include <windows.h>
-#include <stdbool.h>
-
-const int MAX_STUDENTS = 100;
-const int MIN_EXAMS = 3;
-const int MAX_EXAMS = 5;
-const int N = 3;
-
-// Структура для хранения даты рождения
-struct Date {
-    short day;
-    short month;
-    int year;
-};
-
-// Структура для хранения информации о студенте
-struct Student {
-    char surname[50];
-    char name[50];
-    struct Date birthday;
-    int grades[MAX_EXAMS];
-};
-
-// Проверка високосного года
-bool isLeapYear(int year) {
-    return (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
-}
-
-// Количество дней в месяце
-int daysInMonth(int month, int year) {
-    int days[] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
-    if (month == 2 && isLeapYear(year)) return 29;
-    return days[month - 1];
-}
-
-// Проверка даты: от 01.01.1970 до 31.12.2010
-bool isValidDate(int day, int month, int year) {
-    if (year < 1970 || year > 2010) return false;
-    if (month < 1 || month > 12) return false;
-    if (day < 1 || day > daysInMonth(month, year)) return false;
-    return true;
-}
-
-// Функция для вывода заголовка таблицы
-void printHeader(int exams_count) {
-    printf("%-15s %-15s %-15s ", "Surname", "Name", "Birthday");
-    for (int i = 0; i < exams_count; i++) {
         printf("Subj%-3d ", i + 1);
     }
     printf("\n");
@@ -285,9 +98,7 @@ void inputStudent(struct Student* s, int exams_count) {
     printf("\n");
 }
 
-// ========================================================
 // ЗАДАНИЕ 7: Фамилии начинаются с буквы "А" и их оценки
-// ========================================================
 void task7(struct Student students[], int n, int exams_count) {
     printf("\nResult 7:\n");
 
@@ -312,9 +123,7 @@ void task7(struct Student students[], int n, int exams_count) {
     }
 }
 
-// ========================================================
 // ЗАДАНИЕ 19: Список студентов, упорядоченный по именам
-// ========================================================
 void task19(struct Student students[], int n, int exams_count) {
     printf("\nResult (sorted by name):\n");
 
