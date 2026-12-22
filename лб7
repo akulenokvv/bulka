@@ -132,7 +132,7 @@ void task19(struct Student students[], int n, int exams_count) {
         sorted[i] = students[i];
     }
 
-    // Сортировка пузырьком по полю name
+    // Сортировка
     for (int i = 0; i < n - 1; i++) {
         for (int j = 0; j < n - 1 - i; j++) {
             if (strcmp(sorted[j].name, sorted[j + 1].name) > 0) {
