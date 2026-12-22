@@ -1,0 +1,91 @@
+#include <stdio.h>
+#include <string.h>
+#include <locale.h>
+#include <windows.h>
+
+// Структура для хранения данных о сотруднике
+struct Employee {
+    char surname[50];
+    double monthly[12];
+    double annual;
+};
+
+// Функция подсчёта годовой зарплаты работника
+double annualSalary(const double monthly[]) {
+    double sum = 0;
+    int m;
+    for (m = 0; m < 12; m++) {
+        sum += monthly[m];
+    }
+    return sum;
+}
+
+int main(void) {
+    SetConsoleCP(1251);
+    SetConsoleOutputCP(1251);
+    setlocale(LC_ALL, "Russian");
+
+    int i, m;
+
+    const int N7 = 7;
+    const int N8 = 8;
+
+    // Общий массив на максимум
+    struct Employee emp[8];
+
+    //ЗАДАЧА 7 (N = 7)
+    printf("========== ЗАДАЧА 7 (N = 7) ==========\n");
+
+    for (i = 0; i < N7; i++) {
+        printf("Сотрудник %d: введите фамилию: ", i + 1);
+        scanf("%49s", emp[i].surname);
+        printf("Введите 12 значений ежемесячной зарплаты: ");
+        for (m = 0; m < 12; m++) {
+            scanf("%lf", &emp[i].monthly[m]);
+        }
+        emp[i].annual = annualSalary(emp[i].monthly);
+    }
+
+    // Средняя годовая зарплата (по 7 сотрудникам)
+    double total = 0;
+    for (i = 0; i < N7; i++) {
+        total += emp[i].annual;
+    }
+    double avg = total / N7;
+
+    printf("\nСредняя годовая зарплата: %.2f\n", avg);
+    printf("Сотрудники с зарплатой выше средней:\n");
+    for (i = 0; i < N7; i++) {
+        if (emp[i].annual > avg) {
+            printf("  %s (годовая: %.2f)\n", emp[i].surname, emp[i].annual);
+        }
+    }
+
+    // ================= ЗАДАЧА 8 (N = 8) =================
+    // Сотрудники 1..7 уже введены — добавляем только 8-го
+    printf("\n========== ЗАДАЧА 8 (N = 8) ==========\n");
+    printf("Сотрудники 1..7 уже введены. Добавьте сотрудника 8.\n");
+
+    i = N7; // индекс 7 (восьмой сотрудник)
+    printf("Сотрудник %d: введите фамилию: ", i + 1);
+    scanf("%49s", emp[i].surname);
+    printf("Введите 12 значений ежемесячной зарплаты: ");
+    for (m = 0; m < 12; m++) {
+        scanf("%lf", &emp[i].monthly[m]);
+    }
+    emp[i].annual = annualSalary(emp[i].monthly);
+
+    // Поиск минимальной и максимальной годовой зарплаты (по 8 сотрудникам)
+    int minIdx = 0, maxIdx = 0;
+    for (i = 1; i < N8; i++) {
+        if (emp[i].annual < emp[minIdx].annual) minIdx = i;
+        if (emp[i].annual > emp[maxIdx].annual) maxIdx = i;
+    }
+
+    printf("\nСотрудник с минимальной годовой зарплатой: %s (%.2f)\n",
+           emp[minIdx].surname, emp[minIdx].annual);
+    printf("Сотрудник с максимальной годовой зарплатой: %s (%.2f)\n",
+           emp[maxIdx].surname, emp[maxIdx].annual);
+
+    return 0;
+}
