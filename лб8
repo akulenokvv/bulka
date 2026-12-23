@@ -31,8 +31,6 @@ int generateSalary(void) {
 void readEmployee(struct Employee* e, int number) {
     int m;
     printf("Сотрудник %d: введите фамилию: ", number);
-    
-    // Заменили fgets на scanf с ограничением длины 49
     scanf("%49s", e->surname);
 
     printf("Зарплата за 12 месяцев (сгенерирована автоматически):\n");
