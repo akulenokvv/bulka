@@ -198,3 +198,23 @@ int main(void) {
 
     return 0;
 }
+
+
+void readEmployee(struct Employee* e, int number) {
+    int m;
+    
+    // Принудительный сброс буфера ввода
+    fflush(stdin);
+    
+    printf("Сотрудник %d: введите фамилию: ", number);
+    // Пробел перед %49s заставляет пропустить все пробелы и переводы строк
+    scanf(" %49s", e->surname);
+
+    printf("Зарплата за 12 месяцев (сгенерирована автоматически):\n");
+    for (m = 0; m < 12; m++) {
+        e->monthly[m] = generateSalary();
+        printf("  Месяц %d: %d\n", m + 1, e->monthly[m]);
+    }
+    e->annual = annualSalary(e->monthly);
+    printf("  Годовая зарплата: %ld\n", e->annual);
+}
